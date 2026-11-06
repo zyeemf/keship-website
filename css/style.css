@@ -1306,7 +1306,7 @@ footer {
 /* ---------- 镜像下载区 ---------- */
 .mirror-download {
     display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 14px;
     padding: 16px 20px;
@@ -1316,7 +1316,7 @@ footer {
     margin-bottom: 16px;
 }
 .mirror-btn { pointer-events: auto; min-width: 0; white-space: normal; text-align: left; }
-.mirror-status { min-width: 0; overflow-wrap: anywhere; }
+.mirror-status { min-width: 0; overflow-wrap: anywhere; grid-column: 1 / -1; }
 .mirror-btn.is-pending {
     background: #c3cfdb;
     box-shadow: none;

@@ -3,9 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WSL 预置镜像下载 — KeShip</title>
-    <meta name="description" content="KeShip 预置 WSL 镜像下载：Ubuntu 24.04 + ROS 2 Jazzy + Gazebo Harmonic + KeShip 全预装，一条 wsl --import 完成安装。">
+    <title>镜像下载与安装指南 — KeShip</title>
+    <meta name="description" content="KeShip 预置 WSL 镜像下载与安装：下载镜像、自检 Windows 环境、按需离线补齐 WSL 运行时、校验、导入、启动，并按五关逐项验收。全程无需 Microsoft Store、无需编译。">
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* 本页说明卡数量不定：桌面按可用宽度自适应铺满，窄屏沿用站点单列布局 */
+        @media (min-width: 761px) {
+            .notes { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        }
+    </style>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300c2ff'/%3E%3Cstop offset='1' stop-color='%230b5cad'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Cpath d='M22 60 L50 38 L78 60 L70 60 L70 66 L30 66 L30 60 Z' fill='%23fff' opacity='.95'/%3E%3Cpath d='M44 30 h12 v8 h-12 z M50 22 v8' fill='%23fff' opacity='.95'/%3E%3Cpath d='M14 76 q 12 -5 24 0 t 24 0 t 24 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -23,7 +29,7 @@
                     <rect width="100" height="100" rx="22" fill="url(#lg)"/>
                     <path d="M22 62 L50 40 L78 62 L70 62 L70 68 L30 68 L30 62 Z" fill="#fff" opacity=".95"/>
                     <rect x="44" y="30" width="12" height="10" fill="#fff" opacity=".95"/>
-                    <line x1="50" y1="22" x2="50" y2="30" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".95"/>
+                    <line x1="50" y1="22" x2="50" y2="30" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
                     <circle cx="50" cy="20" r="3" fill="#fde047"/>
                     <path d="M14 78 q 12 -5 24 0 t 24 0 t 24 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
                 </svg>
@@ -35,7 +41,7 @@
                 <a href="../start.html" class="nav-link">快速开始</a>
                 <a href="../showcase.html" class="nav-link">界面速览</a>
                 <a href="../get.html" class="nav-link">获取</a>
-                <a href="index.html" class="nav-link active" aria-current="page">镜像下载</a>
+                <a href="index.html" class="nav-link active" aria-current="page">镜像下载与安装指南</a>
             </nav>
             <a href="../get.html" class="nav-cta">获取 KeShip</a>
             <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-links">
@@ -53,15 +59,165 @@
             <div class="hero-grid"></div>
         </div>
         <div class="container">
-            <nav class="crumbs" aria-label="面包屑"><a href="../index.html">首页</a><span aria-hidden="true">/</span><span>镜像下载</span><span aria-hidden="true">/</span>WSL 预置镜像下载</nav>
-            <h1 class="page-title">WSL 预置镜像下载</h1>
-            <p class="page-desc">学生用户专用：环境全预装，一条 <code>wsl --import</code> 完成安装，无需配置环境、无需编译。</p>
+            <nav class="crumbs" aria-label="面包屑"><a href="../index.html">首页</a><span aria-hidden="true">/</span>镜像下载与安装指南</nav>
+            <h1 class="page-title">镜像下载与安装指南</h1>
+            <p class="page-desc">一个页面走完全流程：下载预置镜像 → 自检 Windows 环境 → 按需补齐 WSL 运行时 → 校验、导入、启动 → 逐项验收。</p>
+            <div class="path-jump reveal">
+                <a href="#download" class="jump-pill">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    直接下载镜像
+                </a>
+                <a href="#precheck" class="jump-pill alt">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    首次安装？从第 0 步开始
+                </a>
+            </div>
         </div>
     </section>
 
-    <!-- ================= 镜像信息 + 下载 ================= -->
-    <section class="section">
+    <!-- ================= 开始前 ================= -->
+    <section class="section" id="prepare">
         <div class="container">
+            <header class="section-head lefty reveal">
+                <p class="section-kicker">开始前</p>
+                <h2 class="section-title">先确认这三件事</h2>
+                <p class="section-desc">镜像已经装好 ROS 2、Gazebo 与 KeShip 本体，你不需要配置开发环境，也不需要编译。</p>
+            </header>
+            <div class="notes reveal">
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>系统与权限</p>
+                    <p>Windows 10 版本 2004（内部版本 19041）或更高、或 Windows 11；需要本机管理员权限；CPU 虚拟化已在 BIOS 中开启。第 0 步会逐项检查。</p>
+                </div>
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>磁盘与目录</p>
+                    <p>镜像约 6 GB、导入后约 11 GB，请预留 <strong>30 GB 以上</strong>。使用<strong>纯英文、无空格</strong>路径（如 <code>C:\KeShip</code>），避开中文用户名目录、桌面、OneDrive 与网络盘。</p>
+                </div>
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>不需要做的事</p>
+                    <p>不需要预先安装 ROS 2 或 Gazebo，不需要编译，<strong>不需要运行 <code>wsl --update</code></strong>。本页全程不使用 Microsoft Store 在线下载。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 第 0 步 ================= -->
+    <section class="section section-alt" id="precheck">
+        <div class="container">
+            <header class="section-head lefty reveal">
+                <p class="section-kicker">第 0 步 · 每台电脑只做一次</p>
+                <h2 class="section-title">环境自检：你的电脑有 WSL 吗</h2>
+                <p class="section-desc">打开 PowerShell（普通权限即可），逐行运行下面的命令。根据结果选择对应分支，不要跳过。</p>
+            </header>
+
+            <div class="step reveal">
+                <div class="step-num">0</div>
+                <div class="step-body">
+                    <h3 class="step-title">运行自检命令</h3>
+                    <p class="step-text">也可以双击随包脚本 <code>keship-check.bat</code>：它执行相同的只读检查，并把结果保存为 <code>keship-check-result.txt</code>，求助时直接附上该文件。</p>
+                    <div class="code-block">
+                        <div class="code-head">
+                            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="code-lang">Windows PowerShell</span>
+                            <button class="copy-btn" data-code="code-precheck" type="button">复制</button>
+                        </div>
+<pre><code id="code-precheck"><span class="c"># ① 是否已安装 WSL，以及版本号</span>
+wsl --version
+
+<span class="c"># ② 已有哪些发行版（检查是否已有同名 KeShip）</span>
+wsl -l -v
+
+<span class="c"># ③ CPU 虚拟化是否开启（应显示 True）</span>
+(Get-CimInstance Win32_Processor).VirtualizationFirmwareEnabled
+
+<span class="c"># ④ Windows 内部版本（应不低于 19041）</span>
+(Get-CimInstance Win32_OperatingSystem).BuildNumber</code></pre>
+                    </div>
+                    <p class="step-note">旧版 Windows 上 <code>wsl --version</code> 可能只显示帮助文字或报错，这属于「未安装或版本过低」，按下表 B 分支处理。</p>
+                </div>
+            </div>
+
+            <div class="notes reveal">
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">A</span>分支 A · 已有可用 WSL 2</p>
+                    <p>能显示 WSL 版本号且为 2.0.9 或更高 → 环境已具备，<strong>直接跳到第 2 步下载镜像</strong>。不必升级、不必安装任何东西。</p>
+                </div>
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">B</span>分支 B · 没有 WSL 或版本过低</p>
+                    <p>提示命令不可用、无版本号或版本过低 → 走<strong>第 1 步</strong>，用随发行包提供的离线安装包补齐运行环境，然后重启再自检一次。</p>
+                </div>
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">C</span>分支 C · 前置条件不满足</p>
+                    <p>虚拟化为 False、内部版本低于 19041、没有管理员权限或磁盘不足 → <strong>先不要安装</strong>，查阅页面末尾「常见问题」，并把自检结果发给老师。</p>
+                </div>
+            </div>
+
+            <div class="notes reveal">
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>为什么不要运行 wsl --update</p>
+                    <p>该命令会连接 Microsoft Store 在线下载 WSL 更新包，在校园网或受限网络下经常长时间停住不动。本页改用离线安装包，<strong>完全不涉及这条命令</strong>。如果之前已经运行并卡住，直接关闭窗口，从第 0 步重新开始即可。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 第 1 步 ================= -->
+    <section class="section" id="runtime">
+        <div class="container">
+            <header class="section-head lefty reveal">
+                <p class="section-kicker">第 1 步 · 仅分支 B 需要</p>
+                <h2 class="section-title">离线补齐 WSL 运行环境</h2>
+                <p class="section-desc">使用随发行包提供的 WSL 离线安装包（MSI）。它已包含图形界面所需的 WSLg 组件，不需要联网下载。</p>
+            </header>
+
+            <div class="step reveal">
+                <div class="step-num">1</div>
+                <div class="step-body">
+                    <h3 class="step-title">以管理员身份安装并重启</h3>
+                    <p class="step-text">右键「Windows PowerShell」选择<strong>以管理员身份运行</strong>，进入存放安装包的目录，依次执行。也可以双击随包脚本 <code>keship-setup-runtime.bat</code>，它会自动请求管理员权限、核对安装包并在执行前要求你确认：</p>
+                    <div class="code-block">
+                        <div class="code-head">
+                            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="code-lang">Windows PowerShell · 管理员</span>
+                            <button class="copy-btn" data-code="code-runtime" type="button">复制</button>
+                        </div>
+<pre><code id="code-runtime"><span class="c"># ① 核对安装包完整性（与发行页给出的 SHA256 比对）</span>
+certutil -hashfile wsl.3.0.3.0.x64.msi SHA256
+
+<span class="c"># ② 启用两个 Windows 可选组件</span>
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+
+<span class="c"># ③ 安装 WSL 运行环境（含 WSLg 图形支持）</span>
+msiexec.exe /i wsl.3.0.3.0.x64.msi /quiet /norestart
+
+<span class="c"># ④ 重启电脑，回到第 0 步重新自检</span></code></pre>
+                    </div>
+                    <p class="step-note">安装包文件名随发行版本变化，请以发行包内<strong>实际文件名</strong>替换上面两处 <code>wsl.3.0.3.0.x64.msi</code>。若命令提示「请求的操作需要提升」，说明当前不是管理员窗口。</p>
+                </div>
+            </div>
+
+            <div class="notes reveal">
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>为什么要重启</p>
+                    <p>「虚拟机平台」是 Windows 系统组件，启用后必须重启才会生效。重启后再运行一次 <code>wsl --version</code>，能看到版本号才继续。</p>
+                </div>
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>已有其他 WSL 发行版</p>
+                    <p>安装新的 WSL 运行环境不会删除你已有的 Ubuntu 等发行版。但如果电脑已经能正常使用 WSL 2，请走分支 A，<strong>不要执行本步</strong>，避免不必要的升级。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 第 2 步：下载 + 校验 ================= -->
+    <section class="section section-alt" id="download">
+        <div class="container">
+            <header class="section-head lefty reveal">
+                <p class="section-kicker">第 2 步</p>
+                <h2 class="section-title">下载镜像并核对完整性</h2>
+                <p class="section-desc">从下方线路取得预置镜像 <code>.tar</code> 文件，先校验再导入。文件不完整是导入失败最常见的原因。</p>
+            </header>
+
             <div class="get-grid">
                 <div class="version-card reveal">
                     <div class="version-top">
@@ -73,7 +229,7 @@
                         <li>ROS 2 Jazzy + Gazebo Harmonic（gz-sim8）</li>
                         <li>KeShip 及全部依赖（已编译就绪）</li>
                         <li>中文字体（fonts-noto-cjk）</li>
-                        <li>对应 KeShip 版本 <code data-cfg="version">v0.1.0</code>（<span data-cfg="releaseDate">2026-10-12</span>）</li>
+                        <li>对应 KeShip 版本 <code data-cfg="version">v0.1.0</code>（<span data-cfg="releaseDate">2026-10-26</span>）</li>
                     </ul>
                     <p class="version-hint">文件约 <strong data-cfg="size">6.2 GB</strong>（<code>.tar</code>）；版本以当期发放为准。</p>
                 </div>
@@ -92,41 +248,211 @@
                             </a>
                             <p class="mirror-status" id="mirror-status">正在读取镜像状态…</p>
                         </div>
-                        <p class="panel-text">若镜像尚未就绪，请在<strong>公众号「嵙舟求舰KeShip」</strong>留言获取当期发放方式；拿到 <code>.tar</code> 文件后无需修改文件名，直接按右侧命令导入即可。</p>
-                        <a href="../start.html#student" class="panel-link">查看完整安装步骤 →</a>
+                        <p class="panel-text">若镜像尚未就绪，请在<strong>公众号「嵙舟求舰KeShip」</strong>留言获取当期发放方式；拿到 <code>.tar</code> 文件后无需修改文件名，直接进入第 3 步导入。</p>
                     </div>
                     <div class="get-panel reveal">
-                        <h3>导入命令</h3>
+                        <h3>完整性校验</h3>
                         <div class="code-block">
                             <div class="code-head">
                                 <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                                 <span class="code-lang">Windows PowerShell</span>
-                                <button class="copy-btn" data-code="code-import" type="button">复制</button>
+                                <button class="copy-btn" data-code="code-image" type="button">复制</button>
                             </div>
-<pre><code id="code-import">wsl --import KeShip E:\WSLDistros\KeShip &lt;镜像所在路径&gt;\KeShip-WSL-Image.tar --version 2</code></pre>
+<pre><code id="code-image">certutil -hashfile KeShip-WSL-Image.tar SHA256</code></pre>
                         </div>
-                        <p class="repo-note">导入失败先核对文件完整性（与发放方提供的校验值比对）；<code>.tar</code> 不完整是导入失败最常见的原因。</p>
+                        <p class="repo-note">与发行页公布的 SHA256 逐字符比对；不一致请重新下载。镜像文件名与校验值以<strong>你下载的新版本发行页</strong>为准，不要沿用旧版本数值。</p>
                     </div>
                 </div>
             </div>
 
-            <!-- 维护者说明 -->
             <div class="notes reveal">
                 <div class="note">
-                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>此页如何启用下载</p>
-                    <p>镜像（约 6.2 GB）不放在网站目录（超出托管限额）。编辑本目录下的 <code>mirror-status.json</code>：把对应线路的 <code>ready</code> 改为 <code>true</code>、<code>url</code> 填下载地址，并更新 <code>sha256</code>——推送后本页自动出现可点击按钮，无需改动任何代码。</p>
-                </div>
-                <div class="note">
-                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>本地打开时检测不生效</p>
-                    <p>就绪检测需要经由 HTTP 访问网页（如站点服务器）；直接双击打开本文件时按钮保持“尚未提供”状态，以服务器访问为准。</p>
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>存放目录</p>
+                    <p>把 <code>.tar</code> 放在<strong>纯英文、无空格</strong>目录（如 <code>C:\KeShip</code>），避开中文用户名目录、桌面、OneDrive 与网络盘。</p>
                 </div>
                 <div class="note">
                     <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>磁盘预留</p>
-                    <p>镜像约 6.2 GB，导入后约 11 GB——目标磁盘预留 ≥ 30 GB。</p>
+                    <p>镜像约 6.2 GB，导入后约 11 GB——目标磁盘预留 <strong>≥ 30 GB</strong>。</p>
+                </div>
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>本地打开时检测不生效</p>
+                    <p>下载按钮的就绪检测需经 HTTP 访问本页；直接双击本地文件时按钮保持「尚未提供」，以服务器访问为准。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 第 3 步 ================= -->
+    <section class="section" id="import">
+        <div class="container">
+            <header class="section-head lefty reveal">
+                <p class="section-kicker">第 3 步</p>
+                <h2 class="section-title">一条命令导入</h2>
+                <p class="section-desc">导入会生成一个独立的 WSL 发行版，不影响电脑上已有的其他发行版。若还没做第 0 步自检，请<a href="#precheck">先回到自检</a>。</p>
+            </header>
+
+            <div class="step reveal">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                    <h3 class="step-title">执行导入</h3>
+                    <div class="code-block">
+                        <div class="code-head">
+                            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="code-lang">Windows PowerShell</span>
+                            <button class="copy-btn" data-code="code-import" type="button">复制</button>
+                        </div>
+<pre><code id="code-import">wsl --import KeShip C:\KeShip\wsl &lt;镜像所在路径&gt;\KeShip-WSL-Image.tar --version 2
+wsl -l -v</code></pre>
+                    </div>
+                    <p class="step-note">安装目录可以按磁盘情况修改（例如只有一个 C 盘时就用 <code>C:\KeShip\wsl</code>）。目录需事先可写，且不要放在开了压缩或加密的文件夹中。</p>
                 </div>
             </div>
 
-            <!-- 公众号引流 -->
+            <div class="notes reveal">
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>已有同名 KeShip 时</p>
+                    <p>若 <code>wsl -l -v</code> 已列出 KeShip，请把上面命令里的名称改一个（例如 <code>KeShip2</code>），不要直接覆盖。</p>
+                </div>
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>删除发行版会丢数据</p>
+                    <p><code>wsl --unregister KeShip</code> 会<strong>永久删除</strong>该发行版内的全部文件与实验数据，且不可恢复。仅在确认无需保留、并在老师指导下使用。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 第 4 步 ================= -->
+    <section class="section section-alt" id="launch">
+        <div class="container">
+            <header class="section-head lefty reveal">
+                <p class="section-kicker">第 4 步</p>
+                <h2 class="section-title">启动 KeShip</h2>
+                <p class="section-desc">优先使用发行包内附的一键启动脚本；也可以在终端里手动启动。</p>
+            </header>
+
+            <div class="step reveal">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                    <h3 class="step-title">双击启动或在终端启动</h3>
+                    <div class="code-block">
+                        <div class="code-head">
+                            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="code-lang">Bash · 手动启动</span>
+                            <button class="copy-btn" data-code="code-launch" type="button">复制</button>
+                        </div>
+<pre><code id="code-launch"><span class="c"># 推荐：双击发行包内的 KeShip-Start.bat</span>
+
+<span class="c"># 或在 PowerShell 中进入镜像后手动启动（镜像已编译，跳过编译）</span>
+wsl -d KeShip
+~/keship_ws/start_keship.sh --no-build</code></pre>
+                    </div>
+                    <p class="step-note">看到 KeShip 图形界面即安装成功。之后每次实验只需重复第 4 步。</p>
+                </div>
+            </div>
+
+            <div class="notes reveal">
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>单例互斥</p>
+                    <p>同一时刻只允许运行一个 KeShip 实例，重复启动会被拒绝，这是保护机制，不是故障。</p>
+                </div>
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>图形界面异常</p>
+                    <p>若窗口空白或偶发崩溃，可在启动命令后加 <code>--no-d3d12</code> 切换软件渲染绕行，并把情况告知老师。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 第 5 步 ================= -->
+    <section class="section" id="verify">
+        <div class="container">
+            <header class="section-head lefty reveal">
+                <p class="section-kicker">第 5 步 · 验收</p>
+                <h2 class="section-title">五关逐项确认</h2>
+                <p class="section-desc">「看到了窗口」不等于装好了。请按顺序核对，任何一关不通过都按最后一列处理。</p>
+            </header>
+
+            <div class="table-wrap reveal">
+                <table class="data-table">
+                    <caption>KeShip 安装验收清单</caption>
+                    <thead>
+                        <tr><th>关</th><th>检查方式</th><th>通过判据</th><th>不通过时</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td><code>wsl -l -v</code></td><td>列出 KeShip，VERSION 为 2</td><td>回到第 3 步检查导入目录与镜像完整性</td></tr>
+                        <tr><td>2</td><td><code>wsl -d KeShip whoami</code></td><td>显示普通用户名，<strong>不是 root</strong></td><td>把结果发给老师，勿自行改用户配置</td></tr>
+                        <tr><td>3</td><td>镜像内运行 <code>bash env/keship-env.sh check</code>（若发行版内提供）</td><td>全部检查项通过</td><td>按输出的缺失项回第 1 步补齐</td></tr>
+                        <tr><td>4</td><td>启动仿真并调用 <code>keship_ctl</code></td><td>仿真场景正常启动，命令可执行且空场景无报错</td><td>记录报错文本发给老师</td></tr>
+                        <tr><td>5</td><td>查看图形界面</td><td>能看到模型与水面，中文不显示为方框</td><td>查「常见问题」的图形界面条目</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 常见问题 ================= -->
+    <section class="section section-alt" id="faq">
+        <div class="container">
+            <header class="section-head lefty reveal">
+                <p class="section-kicker">排障</p>
+                <h2 class="section-title">常见问题对照</h2>
+                <p class="section-desc">按报错信息找到对应行处理；处理后仍不通过，请把诊断信息发给老师。</p>
+            </header>
+
+            <div class="table-wrap reveal">
+                <table class="data-table">
+                    <caption>安装阶段常见报错</caption>
+                    <thead>
+                        <tr><th>现象 / 错误码</th><th>常见原因</th><th>处理方式</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>0x80370102</code></td><td>BIOS 虚拟化未开启，或「虚拟机平台」未启用</td><td>进 BIOS 开启 CPU 虚拟化；管理员重跑第 1 步两条 <code>dism</code> 命令后重启</td></tr>
+                        <tr><td><code>0x8007019e</code></td><td>「适用于 Linux 的 Windows 子系统」未启用</td><td>管理员重跑第 1 步对应的 <code>dism</code> 命令后重启</td></tr>
+                        <tr><td><code>0x80070003</code></td><td>安装位置不可用或不在系统盘</td><td>改用系统盘内的纯英文目录，如 <code>C:\KeShip\wsl</code></td></tr>
+                        <tr><td>提示虚拟磁盘被压缩、加密或稀疏</td><td>目录开启了 NTFS 压缩、BitLocker 或位于 OneDrive</td><td>换到未压缩、未加密的本地目录重新导入</td></tr>
+                        <tr><td>只输出「WSL 2」或 <code>0x1bc</code></td><td>中文显示语言 / 系统区域设置下的内核组件提示</td><td>重新安装第 1 步的离线安装包并重启</td></tr>
+                        <tr><td>导入失败、文件读不完</td><td>下载的 <code>.tar</code> 不完整</td><td>用 <code>certutil</code> 比对 SHA256，不一致则重新下载</td></tr>
+                        <tr><td>图形界面空白、中文方框</td><td>WSLg 图形组件或渲染后端异常</td><td>确认第 1 步安装包含 WSLg；启动加 <code>--no-d3d12</code> 绕行</td></tr>
+                        <tr><td><code>wsl --update</code> 长时间停住</td><td>在线下载 WSL 更新包受网络限制</td><td>本页不需要该命令，关闭窗口后从第 0 步重来</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="notes reveal">
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>需要求助时，请提供这些</p>
+                    <p>双击随包脚本 <code>keship-diagnose.bat</code> 可一键生成诊断报告；或手动提供：第 0 步四条自检命令的输出、<code>wsl --version</code> 的结果、报错截图、Windows 版本号，以及卡在第几关。请勿发送含个人信息的完整文件路径或账号内容。</p>
+                </div>
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>版本与校验值</p>
+                    <p>版本号、镜像文件名、SHA256 与安装包文件名，一律以<strong>你下载镜像的发行页</strong>公布的信息为准，不要沿用旧版本数值。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 维护者说明 + 公众号 ================= -->
+    <section class="section" id="maintainer">
+        <div class="container">
+            <header class="section-head lefty reveal">
+                <p class="section-kicker">附：维护者说明</p>
+                <h2 class="section-title">下载按钮如何启用</h2>
+            </header>
+            <div class="notes reveal">
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>此页如何启用下载</p>
+                    <p>镜像不放在网站目录（超出托管限额）。编辑本目录下的 <code>mirror-status.json</code>：把对应线路的 <code>ready</code> 改为 <code>true</code>、<code>url</code> 填下载地址，并更新 <code>sha256</code>——推送后本页自动出现可点击按钮，无需改动任何代码。</p>
+                </div>
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>单一事实源</p>
+                    <p>页面中的版本号、发布日期、文件大小由 <code>mirror-status.json</code> 统一填充，不要再在 HTML 里手填，避免发版漏改出现自相矛盾。</p>
+                </div>
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>随包脚本</p>
+                    <p><code>keship-check.bat</code>（只读自检）、<code>keship-setup-runtime.bat</code>（仅分支 B，需管理员确认）、<code>keship-diagnose.bat</code>（诊断报告）随镜像发行包一并提供。</p>
+                </div>
+            </div>
+
             <div class="notes wechat-notes reveal">
                 <div class="note">
                     <p class="note-title"><span class="note-ico n-info" aria-hidden="true">微</span>关注公众号 · 获取版本更新</p>
@@ -152,7 +478,7 @@
                     <rect width="100" height="100" rx="22" fill="#38bdf8"/>
                     <path d="M22 62 L50 40 L78 62 L70 62 L70 68 L30 68 L30 62 Z" fill="#fff" opacity=".95"/>
                     <rect x="44" y="30" width="12" height="10" fill="#fff" opacity=".95"/>
-                    <line x1="50" y1="22" x2="50" y2="30" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".95"/>
+                    <line x1="50" y1="22" x2="50" y2="30" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
                     <circle cx="50" cy="20" r="3" fill="#fde047"/>
                     <path d="M14 78 q 12 -5 24 0 t 24 0 t 24 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
                 </svg>
@@ -169,8 +495,8 @@
                 <a href="../features.html">核心能力</a>
                 <a href="../start.html">快速开始</a>
                 <a href="../showcase.html">界面速览</a>
-                <a href="index.html">镜像下载</a>
                 <a href="../get.html">获取</a>
+                <a href="index.html">镜像下载与安装指南</a>
             </nav>
             <p class="footer-copy">© <span id="year">2026</span> KeShip Project · 嵙舟求舰 · Gazebo / ROS 2 / Qt</p>
         </div>

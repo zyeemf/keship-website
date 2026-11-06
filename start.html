@@ -35,7 +35,7 @@
                 <a href="start.html" class="nav-link active" aria-current="page">快速开始</a>
                 <a href="showcase.html" class="nav-link">界面速览</a>
                 <a href="get.html" class="nav-link">获取</a>
-                <a href="download/index.html" class="nav-link">镜像下载</a>
+                <a href="download/index.html" class="nav-link">镜像下载与安装指南</a>
             </nav>
             <a href="get.html" class="nav-cta">获取 KeShip</a>
             <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-links">
@@ -74,66 +74,31 @@
         <div class="container">
             <header class="section-head lefty reveal">
                 <p class="section-kicker">路径一 · 学生用户（推荐）</p>
-                <h2 class="section-title">WSL 预置镜像：一键下载、一键安装</h2>
-                <p class="section-desc">镜像已预装 ROS 2 Jazzy、Gazebo Harmonic、KeShip 与中文字体——导入即用，不配环境、不编译。</p>
+                <h2 class="section-title">预置镜像：下载与安装在一个页面里</h2>
+                <p class="section-desc">镜像已预装 ROS 2 Jazzy、Gazebo Harmonic、KeShip 与中文字体——不用配环境、不用编译，也不需要在线更新 WSL。</p>
             </header>
 
             <div class="step reveal">
                 <div class="step-num">1</div>
                 <div class="step-body">
-                    <h3 class="step-title">获取镜像文件</h3>
-                    <p class="step-text">前往 <a href="download/index.html"><strong>WSL 预置镜像下载页</strong></a> 获取 KeShip 镜像（<code>.tar</code>，约 <strong>6.2 GB</strong>，版本以当期发放为准；页面显示尚未就绪时请在公众号「嵙舟求舰KeShip」留言）。镜像内已包含：Ubuntu 24.04 + ROS 2 Jazzy + Gazebo Harmonic + KeShip 及全部依赖 + 中文字体。</p>
-                </div>
-            </div>
-
-            <div class="step reveal">
-                <div class="step-num">2</div>
-                <div class="step-body">
-                    <h3 class="step-title">导入 WSL（一条命令）</h3>
-                    <div class="code-block">
-                        <div class="code-head">
-                            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                            <span class="code-lang">Windows PowerShell</span>
-                            <button class="copy-btn" data-code="code-import" type="button">复制</button>
-                        </div>
-<pre><code id="code-import"><span class="c"># 把镜像放到 D:\WSL\ 下，然后：</span>
-wsl --import KeShip E:\WSLDistros\KeShip D:\WSL\&lt;镜像文件名&gt;.tar --version 2</code></pre>
-                    </div>
-                    <p class="step-note">导入的是全新副本，不影响你现有的任何 WSL 发行版；目标目录 <code>E:\WSLDistros\KeShip</code> 可按需修改（预留 ≥ 30 GB 磁盘）。</p>
-                </div>
-            </div>
-
-            <div class="step reveal">
-                <div class="step-num">3</div>
-                <div class="step-body">
-                    <h3 class="step-title">一键启动</h3>
-                    <div class="code-block">
-                        <div class="code-head">
-                            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                            <span class="code-lang">Bash</span>
-                            <button class="copy-btn" data-code="code-stu-run" type="button">复制</button>
-                        </div>
-<pre><code id="code-stu-run"><span class="c"># 推荐：双击 KeShip-Start.bat（与镜像在同一页面下载）</span>
-<span class="c"># 或在终端中：</span>
-wsl -d KeShip                            <span class="c"># 进入镜像内的 Ubuntu</span>
-~/keship_ws/start_keship.sh --no-build   <span class="c"># 启动（镜像已编译，跳过编译）</span></code></pre>
-                    </div>
-                    <p class="step-text">看到 KeShip 图形界面即成功。之后每次实验只需重复第 3 步。</p>
+                    <h3 class="step-title">打开「镜像下载与安装指南」</h3>
+                    <p class="step-text">下载镜像、环境自检、按需补齐 WSL 运行时、完整性校验、导入、启动与五关验收，全部在<a href="download/index.html"><strong>镜像下载与安装指南</strong></a>一个页面里按顺序完成。第一次安装请从第 0 步开始，不要跳过。</p>
+                    <a href="download/index.html" class="panel-link">前往镜像下载与安装指南 →</a>
                 </div>
             </div>
 
             <div class="notes reveal">
                 <div class="note">
-                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>环境坏了怎么办</p>
-                    <p>不要试图手工修复。删除重来即可：<code>wsl --unregister KeShip</code>，再按第 2 步重新导入——几分钟恢复全新环境。</p>
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>第一次装，先看第 0 步</p>
+                    <p>指南第 0 步会检查电脑有没有 WSL 运行环境。已有可用 WSL 2 的电脑可直接下载镜像；没有的按第 1 步用随包离线安装包补齐并重启。</p>
                 </div>
                 <div class="note">
-                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>中文字体</p>
-                    <p>镜像已内置中文字体；若自行修改过环境导致中文显示方框，装 <code>fonts-noto-cjk</code> 即可。</p>
+                    <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>不要运行 wsl --update</p>
+                    <p>该命令会连接 Microsoft Store 在线下载，在校园网或受限网络下经常长时间卡住。新版指南全程离线，不需要它。</p>
                 </div>
                 <div class="note">
-                    <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>只能开一个</p>
-                    <p>同一时刻只运行一个 KeShip 实例；重复启动会被拒绝，这是保护机制，不是故障。</p>
+                    <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>单例互斥</p>
+                    <p>同一时刻只允许一个 KeShip 实例运行，重复启动会被明确拒绝，这是保护机制，不是故障。</p>
                 </div>
             </div>
         </div>
@@ -332,7 +297,7 @@ ros2 launch keship keship.launch.py</code></pre>
                 <a href="start.html">快速开始</a>
                 <a href="showcase.html">界面速览</a>
                 <a href="get.html">获取</a>
-                <a href="download/index.html">镜像下载</a>
+                <a href="download/index.html">镜像下载与安装指南</a>
             </nav>
             <p class="footer-copy">© <span id="year">2026</span> KeShip Project · 嵙舟求舰 · Gazebo / ROS 2 / Qt</p>
         </div>
