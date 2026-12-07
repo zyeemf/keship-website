@@ -66,23 +66,24 @@
                 <div class="version-card reveal">
                     <div class="version-top">
                         <span class="version-badge">当前版本</span>
-                        <span class="version-tag" data-cfg="version">v0.1.0</span>
+                        <span class="version-tag" data-cfg="version">v0.2.3</span>
                     </div>
-                    <p class="version-date">发布于 <span data-cfg="releaseDate">2026-10-26</span> · git tag <code data-cfg="version">v0.1.0</code></p>
+                    <p class="version-date">发布于 <span data-cfg="releaseDate">2026-12-07</span> · git tag <code data-cfg="version">v0.2.3</code></p>
                     <ul class="version-list">
-                        <li>几何附加质量（按解析平衡吃水、静止门控）</li>
-                        <li>完全出水取消附加质量（S2）</li>
-                        <li>水动力阻尼力作用点修正（质心）</li>
-                        <li>DART 张量告警抑制（LD_PRELOAD 静默库）</li>
-                        <li>git 分支模型与发布规范（main / dev / feat/*）</li>
+                        <li><strong>v0.2.0</strong>：镜像整体重做并补齐模型资产；新增标准载荷模型体系、传感器安装点语义、多材质与内嵌贴图</li>
+                        <li><strong>v0.2.0</strong>：SD-10 型值表实验对话框内嵌实验指导书、界面网格框生效、公式与代码块显示修复</li>
+                        <li><strong>v0.2.1</strong>：新增一键安装器与增量更新器，发行版名字可自定义，修复三类「双击没反应」缺陷</li>
+                        <li><strong>v0.2.3</strong>：新增「通信」菜单与外部通信网关——不装 ROS 2 的程序也能与仿真双向通信（JSON 通道与教学定长通道 KSH2）</li>
+                        <li><strong>v0.2.3</strong>：遥测扩展到 IMU 11 项与 GNSS 经纬度；HS-01 型线图重绘（纵剖 / 半宽 / 横剖，静水力双口径）</li>
+                        <li><strong>v0.2.3</strong>：新增帮助菜单（版本信息与使用说明）</li>
                     </ul>
-                    <p class="version-hint">版本记录见仓库根 <code>CHANGELOG.md</code>。</p>
+                    <p class="version-hint">v0.2.3 是补丁版，镜像与 v0.2.0 / v0.2.1 是同一个文件（SHA256 相同），本版变化由随包更新器下发。<strong>下载请在版本选择器里选 v0.2.3</strong>，装好后双击 <code>KeShip-Update.bat</code> 升级到 v0.2.3。</p>
                 </div>
 
                 <div class="get-panels">
                     <div class="get-panel reveal">
                         <h3>方式一 · 预置 WSL 镜像（学生）</h3>
-                        <p class="panel-text">前往 <a href="download/index.html"><strong>镜像下载与安装指南</strong></a> 获取 KeShip 镜像（约 6.2 GB），按指南完成环境自检、校验、导入与验收，环境全预装、无需编译；镜像尚未就绪时请在公众号「嵙舟求舰KeShip」留言。</p>
+                        <p class="panel-text">前往 <a href="download/index.html"><strong>镜像下载与安装指南</strong></a>：在 ModelScope 版本选择器里选 <strong>v0.2.3</strong>，下载镜像与随包脚本（镜像约 6.47 GB，导入后约 7 GB）。之后只需两次双击——<code>KeShip-Install.bat</code> 安装、<code>KeShip-Start.bat</code> 启动，不用敲命令、不用编译；遇到问题时请在公众号「嵙舟求舰KeShip」留言。</p>
                         <a href="download/index.html" class="panel-link">前往镜像下载与安装指南 →</a>
                     </div>
                     <div class="get-panel reveal">
@@ -122,7 +123,7 @@
                     <h3>学生 · 镜像方式</h3>
                     <ul class="req-list">
                         <li>Windows 10 / 11，支持 WSL 2（未启用可按指南第 1 步离线补齐）</li>
-                        <li>磁盘预留 ≥ 30 GB（镜像约 6.2 GB，导入后约 11 GB）</li>
+                        <li>磁盘预留 ≥ 30 GB（镜像约 6.47 GB，导入后约 7 GB）</li>
                         <li>无需安装 ROS / Gazebo——镜像已含</li>
                     </ul>
                 </div>

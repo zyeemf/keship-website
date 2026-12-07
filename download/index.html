@@ -90,7 +90,7 @@
                 </div>
                 <div class="note">
                     <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>磁盘与目录</p>
-                    <p>镜像约 6 GB、导入后约 11 GB，请预留 <strong>30 GB 以上</strong>。使用<strong>纯英文、无空格</strong>路径（如 <code>C:\KeShip</code>），避开中文用户名目录、桌面、OneDrive 与网络盘。</p>
+                    <p>镜像约 6.47 GB、导入后约 7 GB，请预留 <strong>30 GB 以上</strong>。使用<strong>纯英文、无空格</strong>路径（如 <code>C:\KeShip</code>），避开中文用户名目录、桌面、OneDrive 与网络盘。</p>
                 </div>
                 <div class="note">
                     <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>不需要做的事</p>
@@ -123,7 +123,7 @@
 <pre><code id="code-precheck"><span class="c"># ① 是否已安装 WSL，以及版本号</span>
 wsl --version
 
-<span class="c"># ② 已有哪些发行版（检查是否已有同名 KeShip）</span>
+<span class="c"># ② 已有哪些发行版（安装器会让你另起名字，重名不影响安装）</span>
 wsl -l -v
 
 <span class="c"># ③ CPU 虚拟化是否开启（应显示 True）</span>
@@ -229,9 +229,10 @@ msiexec.exe /i wsl.3.0.3.0.x64.msi /quiet /norestart
                         <li>ROS 2 Jazzy + Gazebo Harmonic（gz-sim8）</li>
                         <li>KeShip 及全部依赖（已编译就绪）</li>
                         <li>中文字体（fonts-noto-cjk）</li>
-                        <li>对应 KeShip 版本 <code data-cfg="version">v0.1.0</code>（<span data-cfg="releaseDate">2026-10-26</span>）</li>
+                        <li>对应 KeShip 版本 <code data-cfg="version">v0.2.3</code>（<span data-cfg="releaseDate">2026-12-07</span>）</li>
+                        <li>随包含一键安装器、启动器、更新器与《使用步骤》</li>
                     </ul>
-                    <p class="version-hint">文件约 <strong data-cfg="size">6.2 GB</strong>（<code>.tar</code>）；版本以当期发放为准。</p>
+                    <p class="version-hint">文件约 <strong data-cfg="size">6.47 GB</strong>（<code>.tar</code>）。<strong>在 ModelScope 版本选择器里选 v0.2.3</strong>：镜像与 v0.2.0 / v0.2.1 是同一个文件（SHA256 相同），v0.2.3 的新增内容由随包更新器下发——装好后双击 <code>KeShip-Update.bat</code> 升级到 v0.2.3。</p>
                 </div>
 
                 <div class="get-panels">
@@ -248,7 +249,7 @@ msiexec.exe /i wsl.3.0.3.0.x64.msi /quiet /norestart
                             </a>
                             <p class="mirror-status" id="mirror-status">正在读取镜像状态…</p>
                         </div>
-                        <p class="panel-text">若镜像尚未就绪，请在<strong>公众号「嵙舟求舰KeShip」</strong>留言获取当期发放方式；拿到 <code>.tar</code> 文件后无需修改文件名，直接进入第 3 步导入。</p>
+                        <p class="panel-text">下载时请在 ModelScope 页面顶部的版本选择器里选 <strong>v0.2.3</strong>，把 <code>.tar</code> 与同页下载的 <code>.bat</code>、《使用步骤》放进同一个文件夹，文件名不要改。装好后双击 <code>KeShip-Update.bat</code> 即可升级到 v0.2.3。若镜像尚未就绪，请在<strong>公众号「嵙舟求舰KeShip」</strong>留言获取当期发放方式。</p>
                     </div>
                     <div class="get-panel reveal">
                         <h3>完整性校验</h3>
@@ -272,11 +273,15 @@ msiexec.exe /i wsl.3.0.3.0.x64.msi /quiet /norestart
                 </div>
                 <div class="note">
                     <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>磁盘预留</p>
-                    <p>镜像约 6.2 GB，导入后约 11 GB——目标磁盘预留 <strong>≥ 30 GB</strong>。</p>
+                    <p>镜像约 6.47 GB，导入后约 7 GB——目标磁盘预留 <strong>≥ 30 GB</strong>。</p>
                 </div>
                 <div class="note">
                     <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>本地打开时检测不生效</p>
                     <p>下载按钮的就绪检测需经 HTTP 访问本页；直接双击本地文件时按钮保持「尚未提供」，以服务器访问为准。</p>
+                </div>
+                <div class="note">
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>别下错版本</p>
+                    <p>ModelScope 上同时保留 <code>v0.2.0</code>、<code>v0.2.1</code> 与 <code>v0.2.3</code>。<strong>选 v0.2.3</strong>：镜像 tar 各版本完全相同，只有 v0.2.3 带最新的随包脚本与教学材料；v0.2.0 的快照里没有一键安装器。</p>
                 </div>
             </div>
         </div>
@@ -287,31 +292,34 @@ msiexec.exe /i wsl.3.0.3.0.x64.msi /quiet /norestart
         <div class="container">
             <header class="section-head lefty reveal">
                 <p class="section-kicker">第 3 步</p>
-                <h2 class="section-title">一条命令导入</h2>
-                <p class="section-desc">导入会生成一个独立的 WSL 发行版，不影响电脑上已有的其他发行版。若还没做第 0 步自检，请<a href="#precheck">先回到自检</a>。</p>
+                <h2 class="section-title">双击安装器导入</h2>
+                <p class="section-desc">四步到这里只剩一次双击：下载 → 校验 → <strong>双击安装</strong> → 双击启动。发行包内的一键安装器会自动比对 SHA256、检查磁盘余量、导入并验收，全程不用敲命令，也不用预先装 ROS 或 Gazebo。导入会生成一个独立的 WSL 发行版，不影响电脑上已有的其他发行版。若还没做第 0 步自检，请<a href="#precheck">先回到自检</a>。</p>
             </header>
 
             <div class="step reveal">
                 <div class="step-num">3</div>
                 <div class="step-body">
-                    <h3 class="step-title">执行导入</h3>
+                    <h3 class="step-title">双击 KeShip-Install.bat</h3>
+                    <p class="step-note">双击后依次出现两个图形对话框：先选镜像 <code>KeShip-WSL-Image.tar</code>，再选安装位置（可现场新建文件夹；选到非空目录时会自动改用其中的子文件夹）。随后给这次安装起名字，直接回车即用默认 <code>KeShip</code>。最后一行确认，回车开始。约 1–3 分钟，<strong>不要关闭窗口</strong>。</p>
+                    <p class="step-note">看到 <code>SHA256 OK.</code>、<code>user: keship</code>、<code>Install finished.</code> 三行即导入成功；同目录会生成 <code>install_path.txt</code> 与 <code>keship.cfg</code>，请勿删除。</p>
                     <div class="code-block">
                         <div class="code-head">
                             <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                            <span class="code-lang">Windows PowerShell</span>
+                            <span class="code-lang">Windows PowerShell · 备用手工导入</span>
                             <button class="copy-btn" data-code="code-import" type="button">复制</button>
                         </div>
-<pre><code id="code-import">wsl --import KeShip C:\KeShip\wsl &lt;镜像所在路径&gt;\KeShip-WSL-Image.tar --version 2
+<pre><code id="code-import"># 仅当安装器无法运行时才用：
+wsl --import KeShip &lt;安装目录&gt; &lt;镜像路径&gt;\KeShip-WSL-Image.tar --version 2
 wsl -l -v</code></pre>
                     </div>
-                    <p class="step-note">安装目录可以按磁盘情况修改（例如只有一个 C 盘时就用 <code>C:\KeShip\wsl</code>）。目录需事先可写，且不要放在开了压缩或加密的文件夹中。</p>
+                    <p class="step-note">安装器默认装到 <code>%LOCALAPPDATA%\KeShip\wsl</code>，不需要管理员权限；想装到别的盘，就在第二个对话框里选那个目录。安装后<strong>不要移动或改名</strong>该文件夹。</p>
                 </div>
             </div>
 
             <div class="notes reveal">
                 <div class="note">
-                    <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>已有同名 KeShip 时</p>
-                    <p>若 <code>wsl -l -v</code> 已列出 KeShip，请把上面命令里的名称改一个（例如 <code>KeShip2</code>），不要直接覆盖。</p>
+                    <p class="note-title"><span class="note-ico n-info" aria-hidden="true">i</span>发行版名字可以自定义</p>
+                    <p>安装时会问名字（默认 <code>KeShip</code>）。装好后 <code>KeShip-Start.bat</code> / <code>KeShip-Update.bat</code> 都从同目录的 <code>keship.cfg</code> 读取，<strong>不需要手动改任何文件</strong>；同一台电脑可以并存多份安装（各占约 7 GB）。</p>
                 </div>
                 <div class="note">
                     <p class="note-title"><span class="note-ico n-warn" aria-hidden="true">!</span>删除发行版会丢数据</p>

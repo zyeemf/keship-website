@@ -1,13 +1,13 @@
 {
-  "version": "v0.1.0",
-  "sizeGB": 6.2,
-  "releaseDate": "2026-10-26",
-  "sha256": "0c7476463e3fb749c67ba509ca300dc139ec578048891215fe870c31b2496bd3",
+  "version": "v0.2.3",
+  "sizeGB": 6.47,
+  "releaseDate": "2026-12-07",
+  "sha256": "18f3ee19e76424937dea7a6a37d9775b1f2fec88bf67bc9c251fea178e68954c",
   "channels": {
     "cn": {
       "ready": true,
       "label": "国内线路（ModelScope）",
-      "url": "https://modelscope.cn/models/zyeemf/KeShip-V010-WSL-Image/files",
+      "url": "https://modelscope.cn/models/zyeemf/KeShip-WSL-Image/files",
       "note": "阿里 CDN，国内快；文件行右侧点「下载」",
       "backup": {
         "label": "备用线路：阿里云盘",
@@ -18,7 +18,7 @@
     "intl": {
       "ready": true,
       "label": "国际线路（ModelScope）",
-      "url": "https://modelscope.cn/models/zyeemf/KeShip-V010-WSL-Image/files",
+      "url": "https://modelscope.cn/models/zyeemf/KeShip-WSL-Image/files",
       "note": "镜像统一托管 ModelScope，全球可访问、免登录"
     }
   }

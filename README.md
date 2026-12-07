@@ -101,7 +101,7 @@ keship-website/
 
 | 项 | 事实 | 核对来源 |
 |---|---|---|
-| 版本 | **v0.1.0**（2026-10-12） | 仓库 `git tag` |
+| 版本 | **v0.2.3**（2026-12-07 镜像发行版；代码 tag 见仓库） | `download/mirror-status.json` |
 | GUI 框架 | **Qt 5.15**（不是 Qt6） | `CMakeLists.txt` L89 |
 | 仿真引擎 | Gazebo Harmonic（gz-sim8） | 代码 / BUILD.md |
 | 中间件 | ROS 2 Jazzy | 同上 |
@@ -109,8 +109,8 @@ keship-website/
 | GitHub | `github.com/zyeemf/KeShip`；网络受限用 `ssh://git@ssh.github.com:443/...` | `git remote` |
 | 华为云 | `codehub.devcloud.cn-east-3.huaweicloud.com/.../KeShip.git` | `git remote` |
 | 克隆路径 | `~/keship_ws` | 文档一致 |
-| 启动 | `~/keship_ws/start_keship.sh`（仓库**无** bat 入口） | 仓库实查 |
-| 镜像 | 固定名 `KeShip-WSL-Image.tar`，约 6.2 GB（v0.1.0，2026-10-26 重建版），托管 ModelScope | 约定+实测 |
+| 启动（源码） | `~/keship_ws/start_keship.sh`；**镜像发行版另附** `KeShip-Install.bat` / `KeShip-Start.bat`（随 ModelScope 分发，不在代码仓库） | 仓库实查 / 发布目录 |
+| 镜像 | 固定名 `KeShip-WSL-Image.tar`，6,474,567,680 字节 ≈ 6.47 GB（v0.2.0 / v0.2.1 / v0.2.3 同一文件），导入后约 7 GB；托管 `zyeemf/KeShip-WSL-Image`，下载选 `v0.2.3` | 发布目录实测 |
 | 团队署名 | 嵙舟求舰（每页页脚 + 图标） | 2026-10-18：不用"课题组/课程组/实验室"等未定义称谓 |
 
 ---
